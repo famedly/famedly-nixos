@@ -1,5 +1,4 @@
-{ config, pkgs, ... }:
-{
+{ config, pkgs, ... }: {
   programs.git.config = {
     init.defaultBranch = "main";
     pull.rebase = true;
