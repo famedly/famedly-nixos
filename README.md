@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Famedly GmbH
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Famedly NixOS flake
 
 This repository contains the NixOS modules required to comply with
