@@ -51,14 +51,14 @@ in
 
           message = /* md */ ''
             The two famedly-hwp.fleet.enroll-secret variants are mutually
-            exclusive; either use the path *or* the systemd-cred.
+            exclusive; either use the path *or* the systemd-cred-id.
 
-            If you prefer to use the path, explicitly set the systemd-cred to
-            `null`:
+            If you prefer to use the path, explicitly set the systemd-cred-id
+            to `null`:
 
                 famedly-hwp.fleet.enroll-secret = {
                   path = "/etc/secret/osquery_secret.txt";
-                  systemd-cred = null;
+                  systemd-cred-id = null;
                 }
           '';
         }
@@ -87,11 +87,13 @@ in
     }
 
     (lib.mkIf (cfg.enroll-secret.systemd-cred-id != null) {
-      systemd.services.orbit.serviceConfig.LoadCredentialEncrypted = [
-        cfg.enroll-secret.systemd-cred-id
-      ];
-
-      services.orbit.enrollSecretPath = "/run/credentials/orbit.service/${cfg.enroll-secret.systemd-cred-id}";
+      systemd.services.orbit = {
+        serviceConfig = {
+          LoadCredential = lib.mkForce [ ];
+          LoadCredentialEncrypted = [ cfg.enroll-secret.systemd-cred-id ];
+        };
+        environment.ORBIT_ENROLL_SECRET_PATH = lib.mkForce "%d/${cfg.enroll-secret.systemd-cred-id}";
+      };
     })
 
     (lib.mkIf (cfg.enroll-secret.path != null) {

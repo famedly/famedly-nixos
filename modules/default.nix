@@ -7,8 +7,6 @@ flake-inputs: {
     ./fleetdm
     ./git.nix
     ./nix.nix
-
-    flake-inputs.fleet-nixos.nixosModules.fleet-nixos
   ];
 
   programs.gnupg.agent = {

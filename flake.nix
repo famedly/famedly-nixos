@@ -7,11 +7,6 @@
 
     nixpkgs.follows = "famedly-engineering-standards/nixpkgs";
     flake-parts.follows = "famedly-engineering-standards/flake-parts";
-
-    fleet-nixos = {
-      url = "github:adamcik/fleet-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
