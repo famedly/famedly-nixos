@@ -1,13 +1,22 @@
 ## SPDX-FileCopyrightText: 2026 Famedly GmbH
 ##
 ## SPDX-License-Identifier: Apache-2.0
-flake-inputs: {
+{
+  lib,
+}:
+{
   imports = [
     ./clamav.nix
     ./fleetdm
     ./git.nix
     ./nix.nix
   ];
+
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "fleet-orbit"
+    ];
 
   programs.gnupg.agent = {
     enable = true;
